@@ -3,6 +3,17 @@ import ProjectCategoryCard from './ProjectCategoryCard';
 export default function ProjectsSection() {
   const projects = [
     {
+      title: 'Decorem',
+      year: '2026',
+      accent: 'Full-stack shopping application',
+      description: 'A retro decor and apparel shopping experience where patrons can browse products, manage saved items and carts, and simulate purchases, with vendor-facing product and order management.',
+      stack: ['React', 'Vite', 'Express', 'Knex', 'PostgreSQL'],
+      metrics: 'Live app + GitHub repo',
+      repoUrl: 'https://github.com/TreyMcGarity/Decorem',
+      liveUrl: 'https://dev-shop-site-treymcgarity99.vercel.app/',
+      theme: 'fullstack',
+    },
+    {
       title: 'Game of Life',
       year: '2026',
       accent: 'Interactive logic',
@@ -72,11 +83,11 @@ export default function ProjectsSection() {
     <section id="projects" className="scroll-mt-24">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[--accent]">Featured from GitHub</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[--accent]">Featured projects</p>
           <h2 className="mt-2 text-3xl font-semibold text-white">Projects that reflect my engineering profile</h2>
         </div>
         <p className="max-w-xl text-sm leading-7 text-[--text-muted]">
-          These repositories highlight frontend work, service-layer projects, and a range of web development experiments tied to my GitHub account.
+          These projects highlight frontend work, service-layer projects, and a range of web development experiments shaped by product thinking.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
