@@ -1,4 +1,5 @@
 import ProjectCategoryCard from './ProjectCategoryCard';
+import StageHeading from './StageHeading';
 
 export default function ProjectsSection() {
   const projects = [
@@ -81,19 +82,17 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="scroll-mt-24">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[--accent]">Featured projects</p>
-          <h2 className="mt-2 text-3xl font-semibold text-white">Projects that reflect my engineering profile</h2>
-        </div>
-        <p className="max-w-xl text-sm leading-7 text-[--text-muted]">
-          These projects highlight frontend work, service-layer projects, and a range of web development experiments shaped by product thinking.
-        </p>
-      </div>
+      <StageHeading
+        index="01"
+        label="Featured projects"
+        title="Projects that reflect my engineering profile"
+        description="These projects highlight frontend work, service-layer projects, and a range of web development experiments shaped by product thinking. Hover or tap a card to see the details."
+      />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <ProjectCategoryCard
             key={project.title}
+            index={index}
             title={project.title}
             year={project.year}
             accent={project.accent}
