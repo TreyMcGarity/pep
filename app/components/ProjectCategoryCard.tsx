@@ -34,19 +34,19 @@ export default function ProjectCard({
   const themeClass = themeClasses[theme ?? 'default'] ?? themeClasses.default;
 
   return (
-    <article className={`group rounded-[24px] border border-white/10 bg-[#162230] p-6 shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-1 ${themeClass}`}>
+    <article className={`group relative flex flex-col border border-white/15 bg-(--panel)/85 p-6 shadow-lg shadow-black/40 backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:bg-(--panel) ${themeClass}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[--accent]">{accent}</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--accent)">{accent}</p>
           <h3 className="mt-2 text-xl font-semibold text-white">{title}</h3>
         </div>
-        <span className="rounded-full border border-white/10 px-3 py-1 text-sm text-[--text-muted]">{year}</span>
+        <span className="border border-white/15 px-2.5 py-0.5 font-mono text-xs text-(--text-muted)">{year}</span>
       </div>
 
-      <p className="mt-4 text-sm leading-7 text-[--text-muted]">{description}</p>
+      <p className="mt-4 text-[15px] leading-7 text-(--text-muted)">{description}</p>
 
       {metrics ? (
-        <div className="mt-4 inline-flex rounded-full border border-white/10 bg-[#1c2a3a] px-3 py-1 text-sm font-medium text-[--text-primary]">
+        <div className="mt-4 inline-flex self-start border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-xs text-(--text-primary)">
           {metrics}
         </div>
       ) : null}
@@ -54,28 +54,28 @@ export default function ProjectCard({
       {stack && stack.length > 0 ? (
         <div className="mt-5 flex flex-wrap gap-2">
           {stack.map((item) => (
-            <span key={item} className="rounded-full border border-white/10 bg-[#192534] px-3 py-1 text-xs font-medium text-[--text-muted]">
+            <span key={item} className="border border-(--accent)/15 bg-(--accent)/5 px-2 py-0.5 font-mono text-xs text-(--text-muted)">
               {item}
             </span>
           ))}
         </div>
       ) : null}
 
-      <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
         {liveUrl ? (
-          <a href={liveUrl} target="_blank" rel="noreferrer" className="font-semibold text-[--accent] transition hover:text-white">
+          <a href={liveUrl} target="_blank" rel="noreferrer" className="font-semibold text-(--accent) transition hover:text-white">
             Open live app
           </a>
         ) : null}
         {repoUrl ? (
-          <a href={repoUrl} target="_blank" rel="noreferrer" className={`transition hover:text-white ${secondaryRepoUrl ? 'font-semibold text-[--accent]' : 'font-semibold text-[--accent]'}`}>
+          <a href={repoUrl} target="_blank" rel="noreferrer" className="font-semibold text-(--accent) transition hover:text-white">
             {secondaryRepoUrl ? 'Open frontend repo' : 'Open repo'}
           </a>
         ) : null}
         {secondaryRepoUrl ? (
           <>
-            <span className="text-[--text-muted]">•</span>
-            <a href={secondaryRepoUrl} target="_blank" rel="noreferrer" className="text-[--text-muted] transition hover:text-white">
+            <span className="text-(--text-muted)">•</span>
+            <a href={secondaryRepoUrl} target="_blank" rel="noreferrer" className="text-(--text-muted) transition hover:text-white">
               Open backend repo
             </a>
           </>

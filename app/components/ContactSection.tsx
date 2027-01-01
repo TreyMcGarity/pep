@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import StageHeading from "./StageHeading";
 
 export default function ContactSection() {
   const [subject, setSubject] = useState("");
@@ -44,21 +45,17 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="scroll-mt-24">
-      <div className="rounded-[28px] border border-white/10 bg-[#162230] p-8 shadow-xl shadow-black/20 sm:p-10">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[--accent]">Contact</p>
-            <h2 className="mt-2 text-3xl font-semibold text-white">Let&apos;s build something useful together</h2>
-          </div>
-          <p className="max-w-xl text-sm leading-7 text-[--text-muted]">
-            If you have a product idea, a team need, or a role that fits this kind of work, I’d love to hear about it.
-          </p>
-        </div>
-
-        <div className="mt-8">
-          <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl border border-white/10 bg-[#192534] p-5 sm:p-6">
+      <StageHeading
+        index="03"
+        label="Contact"
+        title="Let’s build something useful together"
+        description="If you have a product idea, a team need, or a role that fits this kind of work, I’d love to hear about it."
+      />
+      <div>
+        <div>
+          <form onSubmit={handleSubmit} className="brackets space-y-4 border border-white/15 bg-(--panel)/85 p-5 backdrop-blur-sm sm:p-8">
             <div>
-              <label htmlFor="subject" className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-[--accent]">
+              <label htmlFor="subject" className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--accent)">
                 Subject
               </label>
               <input
@@ -68,13 +65,13 @@ export default function ContactSection() {
                 onChange={(event) => setSubject(event.target.value)}
                 required
                 maxLength={120}
-                className="w-full rounded-xl border border-white/15 bg-[#0f1a26] px-4 py-3 text-sm text-[--text-primary] outline-none transition placeholder:text-[--text-muted]/70 focus:border-[--accent]/50"
+                className="w-full border border-white/15 bg-(--panel-2) px-4 py-3 text-sm text-(--text-primary) outline-none transition placeholder:text-(--text-muted)/60 focus:border-(--accent)/60 focus:shadow-[0_0_0_3px_rgba(143,179,198,0.12)]"
                 placeholder="What would you like to discuss?"
               />
             </div>
 
             <div>
-              <label htmlFor="body" className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-[--accent]">
+              <label htmlFor="body" className="mb-2 block font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--accent)">
                 Body
               </label>
               <textarea
@@ -84,7 +81,7 @@ export default function ContactSection() {
                 onChange={(event) => setBody(event.target.value)}
                 required
                 rows={6}
-                className="w-full resize-y rounded-xl border border-white/15 bg-[#0f1a26] px-4 py-3 text-sm leading-7 text-[--text-primary] outline-none transition placeholder:text-[--text-muted]/70 focus:border-[--accent]/50"
+                className="w-full resize-y border border-white/15 bg-(--panel-2) px-4 py-3 text-[15px] leading-7 text-(--text-primary) outline-none transition placeholder:text-(--text-muted)/60 focus:border-(--accent)/60 focus:shadow-[0_0_0_3px_rgba(143,179,198,0.12)]"
                 placeholder="Share details about your project, role, or idea."
               />
             </div>
@@ -92,7 +89,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-full bg-[--accent] px-5 py-3 text-sm font-semibold text-[--bg-alt] transition hover:translate-y-[-1px] disabled:cursor-not-allowed disabled:opacity-70"
+              className="bg-(--accent) px-6 py-3 font-mono text-sm font-bold uppercase tracking-[0.2em] text-black shadow-[0_0_24px_rgba(143,179,198,0.3)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70"
             >
               {isSubmitting ? "Sending..." : "Send message"}
             </button>
