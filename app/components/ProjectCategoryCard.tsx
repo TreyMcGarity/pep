@@ -1,14 +1,19 @@
-const themeClasses: Record<string, string> = {
-  javascript: '!border-amber-400/70 shadow-[inset_0_0_0_1px_rgba(251,191,36,0.35)]',
-  react: '!border-cyan-400/70 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.35)]',
-  fullstack: '!border-emerald-400/70 shadow-[inset_0_0_0_1px_rgba(74,222,128,0.35)]',
-  java: '!border-orange-500/70 shadow-[inset_0_0_0_1px_rgba(249,115,22,0.35)]',
-  cpp: '!border-violet-400/70 shadow-[inset_0_0_0_1px_rgba(167,139,250,0.35)]',
-  python: '!border-sky-400/70 shadow-[inset_0_0_0_1px_rgba(56,189,248,0.35)]',
-  default: '!border-white/20 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)]',
+'use client';
+
+import { CSSProperties, PointerEvent, useEffect, useRef, useState } from 'react';
+
+const themeColors: Record<string, string> = {
+  javascript: '#fbbf24',
+  react: '#22d3ee',
+  fullstack: '#4ade80',
+  java: '#f97316',
+  cpp: '#a78bfa',
+  python: '#38bdf8',
+  default: '#8FB3C6',
 };
 
 export default function ProjectCard({
+  index,
   title,
   year,
   description,
@@ -20,6 +25,7 @@ export default function ProjectCard({
   liveUrl,
   theme,
 }: {
+  index: number;
   title: string;
   year?: string | number;
   description?: string;
@@ -31,55 +37,165 @@ export default function ProjectCard({
   liveUrl?: string;
   theme?: string;
 }) {
-  const themeClass = themeClasses[theme ?? 'default'] ?? themeClasses.default;
+  const [flipped, setFlipped] = useState(false);
+  // settled: the flip has finished and the 3D transforms are dropped so links are clickable.
+  const [settled, setSettled] = useState(false);
+  const [noAnim, setNoAnim] = useState(false);
+  const wantFlippedRef = useRef(false);
+  const focusBackRef = useRef(false);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
+  const detailsButtonRef = useRef<HTMLButtonElement>(null);
+  const color = themeColors[theme ?? 'default'] ?? themeColors.default;
+  const number = String(index + 1).padStart(2, '0');
+
+  // When flipped with a button (keyboard or tap), move focus to the face now showing.
+  useEffect(() => {
+    if (!focusBackRef.current) return;
+    focusBackRef.current = false;
+    (flipped ? backButtonRef : detailsButtonRef).current?.focus({ preventScroll: true });
+  }, [flipped]);
+
+  const flip = (next: boolean) => {
+    wantFlippedRef.current = next;
+    if (next || !settled) {
+      setFlipped(next);
+      return;
+    }
+    // Put the 3D transforms back without animating, then turn back on the next frame.
+    setNoAnim(true);
+    setSettled(false);
+    window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(() => {
+        setNoAnim(false);
+        setFlipped(wantFlippedRef.current);
+      }),
+    );
+  };
+
+  const flipWithButton = (next: boolean) => {
+    focusBackRef.current = true;
+    flip(next);
+  };
+
+  const onPointerEnter = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') flip(true);
+  };
+  const onPointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'mouse') flip(false);
+  };
+
+  const linkClass =
+    'inline-flex items-center gap-1.5 border px-3 py-2 text-sm font-semibold transition hover:-translate-y-0.5';
 
   return (
-    <article className={`group relative flex flex-col border border-white/15 bg-(--panel)/85 p-6 shadow-lg shadow-black/40 backdrop-blur-sm transition duration-200 hover:-translate-y-1 hover:bg-(--panel) ${themeClass}`}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--accent)">{accent}</p>
-          <h3 className="mt-2 text-xl font-semibold text-white">{title}</h3>
+    <article
+      className={`flip-card ${flipped ? 'is-flipped' : ''} ${settled ? 'is-settled' : ''} ${noAnim ? 'no-anim' : ''}`}
+      style={{ '--theme': color } as CSSProperties}
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      aria-label={title}
+    >
+      <div
+        className="flip-prism"
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && event.propertyName === 'transform' && wantFlippedRef.current) setSettled(true);
+        }}
+      >
+        {/* ---------- Front ---------- */}
+        <div
+          className="flip-face flip-face--front cursor-pointer"
+          onClick={() => flip(true)}
+          inert={flipped}
+        >
+          <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-(--theme) opacity-15 blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-(--theme) opacity-80" />
+          <span className="pointer-events-none absolute top-12 right-5 font-mono text-[7.5rem] font-bold leading-none text-(--theme) opacity-[0.08] select-none">
+            {number}
+          </span>
+
+          <div className="relative flex h-full flex-col p-6">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--theme)">{accent}</p>
+              <span className="border border-white/15 px-2.5 py-0.5 font-mono text-xs text-(--text-muted)">{year}</span>
+            </div>
+
+            <h3 className="mt-4 pr-16 text-3xl font-semibold tracking-tight text-white">{title}</h3>
+
+            {stack && stack.length > 0 ? (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {stack.map((item) => (
+                  <span key={item} className="border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-xs text-(--text-primary)">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+
+            {description ? (
+              <p className="mt-5 line-clamp-2 text-[15px] leading-7 text-(--text-muted)">{description}</p>
+            ) : null}
+
+            <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+              {metrics ? <span className="font-mono text-xs text-(--text-muted)">{metrics}</span> : <span />}
+              <button
+                ref={detailsButtonRef}
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  flipWithButton(true);
+                }}
+                className="flex items-center gap-2 border border-(--theme)/50 px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-(--theme) hover:bg-(--theme) hover:text-black"
+              >
+                Details <span aria-hidden="true">↥</span>
+              </button>
+            </div>
+          </div>
+          <div className="flip-shade flip-shade--front" />
         </div>
-        <span className="border border-white/15 px-2.5 py-0.5 font-mono text-xs text-(--text-muted)">{year}</span>
-      </div>
 
-      <p className="mt-4 text-[15px] leading-7 text-(--text-muted)">{description}</p>
+        {/* ---------- Bottom face: details ---------- */}
+        <div className="flip-face flip-face--bottom" inert={!flipped}>
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-(--theme) opacity-10 blur-3xl" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-(--theme) opacity-80" />
 
-      {metrics ? (
-        <div className="mt-4 inline-flex self-start border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-xs text-(--text-primary)">
-          {metrics}
+          <div className="relative flex h-full flex-col p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-baseline gap-3">
+                <span className="font-mono text-xs text-(--theme)">{number}</span>
+                <h3 className="truncate text-xl font-semibold text-white">{title}</h3>
+              </div>
+              <button
+                ref={backButtonRef}
+                type="button"
+                onClick={() => flipWithButton(false)}
+                className="shrink-0 border border-white/15 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.15em] text-(--text-muted) hover:border-(--theme)/60 hover:text-(--theme)"
+              >
+                ↧ Back
+              </button>
+            </div>
+
+            <p className="mt-4 text-[15px] leading-7 text-(--text-muted)">{description}</p>
+
+            <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+              {liveUrl ? (
+                <a href={liveUrl} target="_blank" rel="noreferrer" className={`${linkClass} border-(--theme) bg-(--theme) text-black hover:shadow-[0_0_20px_var(--theme)]`}>
+                  Live app <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+              {repoUrl ? (
+                <a href={repoUrl} target="_blank" rel="noreferrer" className={`${linkClass} border-(--theme)/50 text-(--theme) hover:bg-(--theme)/10`}>
+                  {secondaryRepoUrl ? 'Frontend repo' : 'GitHub repo'} <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+              {secondaryRepoUrl ? (
+                <a href={secondaryRepoUrl} target="_blank" rel="noreferrer" className={`${linkClass} border-white/20 text-(--text-primary) hover:border-(--theme)/50 hover:text-(--theme)`}>
+                  Backend repo <span aria-hidden="true">↗</span>
+                </a>
+              ) : null}
+            </div>
+          </div>
+          <div className="flip-shade flip-shade--bottom" />
         </div>
-      ) : null}
-
-      {stack && stack.length > 0 ? (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {stack.map((item) => (
-            <span key={item} className="border border-(--accent)/15 bg-(--accent)/5 px-2 py-0.5 font-mono text-xs text-(--text-muted)">
-              {item}
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      <div className="mt-auto flex flex-wrap items-center gap-3 pt-6 text-sm">
-        {liveUrl ? (
-          <a href={liveUrl} target="_blank" rel="noreferrer" className="font-semibold text-(--accent) transition hover:text-white">
-            Open live app
-          </a>
-        ) : null}
-        {repoUrl ? (
-          <a href={repoUrl} target="_blank" rel="noreferrer" className="font-semibold text-(--accent) transition hover:text-white">
-            {secondaryRepoUrl ? 'Open frontend repo' : 'Open repo'}
-          </a>
-        ) : null}
-        {secondaryRepoUrl ? (
-          <>
-            <span className="text-(--text-muted)">•</span>
-            <a href={secondaryRepoUrl} target="_blank" rel="noreferrer" className="text-(--text-muted) transition hover:text-white">
-              Open backend repo
-            </a>
-          </>
-        ) : null}
       </div>
     </article>
   );

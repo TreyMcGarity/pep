@@ -86,12 +86,13 @@ export default function ProjectsSection() {
         index="01"
         label="Featured projects"
         title="Projects that reflect my engineering profile"
-        description="These projects highlight frontend work, service-layer projects, and a range of web development experiments shaped by product thinking."
+        description="These projects highlight frontend work, service-layer projects, and a range of web development experiments shaped by product thinking. Hover or tap a card to see the details."
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <ProjectCategoryCard
             key={project.title}
+            index={index}
             title={project.title}
             year={project.year}
             accent={project.accent}

@@ -96,6 +96,12 @@ button, a {
   box-shadow: inset 0 1px 0 var(--edge);
 }
 
+/* Once the turn is finished, drop the 3D transforms so the face is a normal,
+   clickable element (Chromium won't hit-test a face rotated into view). */
+.cube-stage.is-settled .cube { transform: none !important; }
+.cube-stage.is-settled .cube-face--bottom { transform: none; }
+.cube-stage.is-settled .cube-face--front { visibility: hidden; }
+
 .cube-shade {
   position: absolute;
   inset: 0;
@@ -174,6 +180,66 @@ button, a {
   will-change: transform;
 }
 
+
+/* ---------- Project flip cards (a small box that tilts up, like the page) ---------- */
+
+.flip-card {
+  --card-h: 400px;
+  position: relative;
+  height: var(--card-h);
+  perspective: 1200px;
+}
+
+@media (min-width: 768px) {
+  .flip-card { --card-h: 310px; }
+}
+
+.flip-card.is-flipped { z-index: 2; }
+
+.flip-prism {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--card-h) / -2)) rotateX(0deg);
+  transition: transform 750ms cubic-bezier(.65, 0, .35, 1);
+}
+
+.flip-card.is-flipped .flip-prism {
+  transform: translateZ(calc(var(--card-h) / -2)) rotateX(90deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--theme) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme) 18%, transparent), 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.flip-face--front { transform: translateZ(calc(var(--card-h) / 2)); }
+.flip-face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--card-h) / 2)); }
+
+/* Same trick as the page cube: flat and clickable once the flip has settled. */
+.flip-card.is-settled .flip-prism { transform: none; transition: none; }
+.flip-card.is-settled .flip-face--bottom { transform: none; }
+.flip-card.is-settled .flip-face--front { visibility: hidden; }
+.flip-card.no-anim .flip-prism,
+.flip-card.no-anim .flip-shade { transition: none; }
+
+.flip-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000;
+  transition: opacity 750ms cubic-bezier(.65, 0, .35, 1);
+}
+.flip-shade--front { opacity: 0; }
+.flip-shade--bottom { opacity: 0.7; }
+.flip-card.is-flipped .flip-shade--front { opacity: 0.7; }
+.flip-card.is-flipped .flip-shade--bottom { opacity: 0; }
+
 /* ---------- Animations ---------- */
 
 @keyframes fadeUp {
@@ -219,5 +285,11 @@ button, a {
   .cube-shade { display: none; }
   .footer-panel { transform: none !important; }
   .hinge-top > .hinge-panel { transition: none; }
+  .flip-prism { transform: none !important; transition: none; }
+  .flip-face { transform: none !important; transition: opacity 200ms ease; }
+  .flip-shade { display: none; }
+  .flip-card:not(.is-flipped) .flip-face--bottom,
+  .flip-card.is-flipped .flip-face--front { opacity: 0; }
   .animate-blink, .animate-floaty, .animate-scroll-cue { animation: none; }
 }
+

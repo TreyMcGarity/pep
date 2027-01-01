@@ -45,6 +45,7 @@ export default function CubeIntro({ activeIndex, onSelectFocus, onHeaderChange }
       cube.style.transform = `translateZ(${-h / 2 - zoom}px) rotateX(${eased * 90}deg)`;
       if (frontShadeRef.current) frontShadeRef.current.style.opacity = String(eased * 0.8);
       if (bottomShadeRef.current) bottomShadeRef.current.style.opacity = String((1 - eased) * 0.8);
+      stage.classList.toggle('is-settled', p >= 0.999);
 
       const open = p > 0.88;
       if (open !== headerOpenRef.current) {
