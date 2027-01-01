@@ -4,6 +4,17 @@ import StageHeading from './StageHeading';
 export default function ProjectsSection() {
   const projects = [
     {
+      title: 'Advisedly',
+      year: '2026',
+      accent: 'Cybersecurity / GRC platform',
+      description: 'A full-stack cybersecurity and GRC platform for defense and government contractors, built around CMMC 2.0 compliance. I’m a co-founder, defining the core architecture: a shared Assets & CMDB foundation and a traceability chain linking assets, findings, remediation tickets, and framework/control tags.',
+      stack: ['Full-stack', 'Cybersecurity', 'GRC', 'CMMC 2.0', 'CMDB'],
+      metrics: 'Live company product',
+      liveUrl: 'https://advisedly.ai/',
+      theme: 'security',
+      featured: true,
+    },
+    {
       title: 'Decorem',
       year: '2026',
       accent: 'Full-stack shopping application',
@@ -13,6 +24,16 @@ export default function ProjectsSection() {
       repoUrl: 'https://github.com/TreyMcGarity/Decorem',
       liveUrl: 'https://dev-shop-site-treymcgarity99.vercel.app/',
       theme: 'fullstack',
+    },
+    {
+      title: 'The Reven',
+      year: '2026',
+      accent: 'Multi-agent AI orchestration',
+      description: 'A multi-agent AI system for building a fantasy canon and writing book-ready story material, with YAML-defined pipelines for lore ingestion, canon and contradiction checks, and human approval gates on every major decision.',
+      stack: ['Python', 'AI Agents', 'YAML Pipelines', 'PowerShell'],
+      metrics: 'GitHub repo',
+      repoUrl: 'https://github.com/TreyMcGarity/the-reven',
+      theme: 'python',
     },
     {
       title: 'Game of Life',
@@ -103,6 +124,7 @@ export default function ProjectsSection() {
             secondaryRepoUrl={project.secondaryRepoUrl}
             liveUrl={project.liveUrl}
             theme={project.theme}
+            featured={project.featured}
           />
         ))}
       </div>
