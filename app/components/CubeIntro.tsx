@@ -115,15 +115,15 @@ export default function CubeIntro({ activeIndex, onSelectFocus, onHeaderChange }
                 />
 
                 <div className="mt-4 inline-flex items-center rounded-full border border-(--accent)/30 bg-(--panel)/85 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-(--accent) sm:text-xs">
-                  Building secure, reliable software with a product mindset
+                  Building secure, reliable software
                 </div>
 
-                <h1 className="mt-4 max-w-4xl text-[1.7rem] font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  I build software that is thoughtful, dependable, and ready for real-world use.
+                <h1 className="mt-5 text-4xl font-bold leading-[0.95] min-[420px]:text-5xl tracking-tighter text-white sm:text-7xl lg:text-8xl">
+                  <span className="block">Bringing thought</span>
+                  <span className="block bg-linear-to-r from-(--accent) via-white to-(--accent) bg-clip-text pb-2 text-transparent drop-shadow-[0_0_30px_rgba(143,179,198,0.35)]">
+                    to reality.
+                  </span>
                 </h1>
-                <p className="mt-4 hidden max-w-2xl text-base leading-7 text-(--text-muted) sm:block sm:text-lg [@media(max-height:720px)]:hidden">
-                  From modern web experiences to service-driven platforms, I create solutions that are practical, secure, and genuinely useful to the people who rely on them.
-                </p>
 
                 <div className="brackets mt-5 w-full max-w-xl [@media(max-height:700px)]:hidden bg-(--panel)/85 px-4 py-3 sm:mt-6 sm:px-5 sm:py-4 text-left">
                   <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-(--accent)">Focus</div>

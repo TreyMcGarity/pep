@@ -39,7 +39,7 @@ export default function Footer() {
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-(--accent)">Trey McGarity</p>
             <h2 className="mt-2 text-2xl font-semibold text-white">Thanks for visiting.</h2>
             <p className="mt-2 max-w-sm text-[15px] leading-7 text-(--text-muted)">
-              Secure, reliable software built with a product mindset.
+              Secure, reliable software. Bringing thought to reality.
             </p>
             <a
               href="#top"

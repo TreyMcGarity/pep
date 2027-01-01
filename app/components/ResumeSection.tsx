@@ -1,9 +1,9 @@
 import StageHeading from './StageHeading';
 
 const perks = [
-  'Active Secret clearance, CompTIA Security+, and ServiceNow CSA/CAD credentials',
-  'Experience with ServiceNow applications including Service Operations Workspace, ITSM configuration, and custom Marketing CSM development',
-  'Comfortable translating compliance, operations, and user needs into dependable software solutions',
+  'Active Secret clearance, CompTIA Security+, RMF & eMASS, and ServiceNow CSA/CAD credentials',
+  'Building DoD software for USASAC’s security assistance and Foreign Military Sales mission',
+  'Co-founding a cybersecurity/GRC platform for CMMC 2.0 compliance',
 ];
 
 export default function ResumeSection() {
@@ -22,7 +22,7 @@ export default function ResumeSection() {
         <div className="brackets border border-white/15 bg-(--panel)/85 p-6 backdrop-blur-sm sm:p-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-(--accent)">About</p>
           <p className="mt-3 text-[15px] leading-7 text-(--text-muted)">
-            I’m a security-minded software developer with experience building secure, role-based applications in regulated environments. My background blends full-stack development, ServiceNow platform work, SQL/data operations, and IT support, with a strong focus on reliable systems, clear access controls, and practical problem solving. In my current role, I work with the Service Operations Workspace, ITSM application configuration, and a custom Marketing CSM application to support enterprise workflows and operational efficiency.
+            I’m a security-minded software developer with 5 years of experience across C++ enterprise applications, full-stack development, SQL/data work, and IT operations. I build secure, role-based applications and integrations for regulated environments, turning business and compliance requirements into reliable, maintainable software.
           </p>
         </div>
         <div className="border border-white/15 bg-(--panel)/85 p-6 backdrop-blur-sm sm:p-8">

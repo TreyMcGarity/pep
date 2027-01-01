@@ -52,7 +52,7 @@ export const skillTree = [
   },
 ];
 
-export const achievements = ['Secret Clearance', 'Security+', 'ServiceNow CSA', 'ServiceNow CAD'];
+export const achievements = ['Secret Clearance', 'Security+', 'ServiceNow CSA', 'ServiceNow CAD', 'RMF', 'eMASS'];
 
 export const stages = [
   { id: 'projects', index: '01', title: 'Projects', body: 'Featured builds across full-stack, Java, C++, and Python.' },
