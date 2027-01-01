@@ -55,10 +55,10 @@ export default function ResumePreviewModal({ open, onClose }: ResumePreviewModal
       >
         {/* ---------- Top bar ---------- */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 px-5 py-4 sm:px-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-(--accent)">Resume</p>
-            <h2 className="mt-1 text-lg font-semibold text-white">{resume.name}</h2>
-          </div>
+          <h2 className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-(--accent)">
+            <span className="h-1.5 w-1.5 bg-(--accent)" />
+            Resume
+          </h2>
 
           <div className="flex items-center gap-2">
             <a
