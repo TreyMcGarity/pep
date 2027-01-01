@@ -7,7 +7,8 @@ const themeColors: Record<string, string> = {
   react: '#22d3ee',
   fullstack: '#4ade80',
   java: '#f97316',
-  cpp: '#a78bfa',
+  cpp: '#f87171',
+  security: '#c084fc',
   python: '#38bdf8',
   default: '#8FB3C6',
 };
@@ -24,6 +25,7 @@ export default function ProjectCard({
   secondaryRepoUrl,
   liveUrl,
   theme,
+  featured = false,
 }: {
   index: number;
   title: string;
@@ -36,6 +38,7 @@ export default function ProjectCard({
   secondaryRepoUrl?: string;
   liveUrl?: string;
   theme?: string;
+  featured?: boolean;
 }) {
   const [flipped, setFlipped] = useState(false);
   // settled: the flip has finished and the 3D transforms are dropped so links are clickable.
@@ -89,7 +92,7 @@ export default function ProjectCard({
 
   return (
     <article
-      className={`flip-card ${flipped ? 'is-flipped' : ''} ${settled ? 'is-settled' : ''} ${noAnim ? 'no-anim' : ''}`}
+      className={`flip-card ${featured ? 'flip-card--featured md:col-span-2' : ''} ${flipped ? 'is-flipped' : ''} ${settled ? 'is-settled' : ''} ${noAnim ? 'no-anim' : ''}`}
       style={{ '--theme': color } as CSSProperties}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -107,7 +110,8 @@ export default function ProjectCard({
           onClick={() => flip(true)}
           inert={flipped}
         >
-          <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-(--theme) opacity-15 blur-3xl" />
+          <div className={`pointer-events-none absolute -top-24 -right-24 rounded-full bg-(--theme) blur-3xl ${featured ? 'h-96 w-96 opacity-25' : 'h-64 w-64 opacity-15'}`} />
+          {featured ? <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-(--theme) opacity-10 blur-3xl" /> : null}
           <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-(--theme) opacity-80" />
           <span className="pointer-events-none absolute top-12 right-5 font-mono text-[7.5rem] font-bold leading-none text-(--theme) opacity-[0.08] select-none">
             {number}
@@ -115,11 +119,16 @@ export default function ProjectCard({
 
           <div className="relative flex h-full flex-col p-6">
             <div className="flex items-start justify-between gap-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--theme)">{accent}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                {featured ? (
+                  <span className="bg-(--theme) px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-black">Company product</span>
+                ) : null}
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-(--theme)">{accent}</p>
+              </div>
               <span className="border border-white/15 px-2.5 py-0.5 font-mono text-xs text-(--text-muted)">{year}</span>
             </div>
 
-            <h3 className="mt-4 pr-16 text-3xl font-semibold tracking-tight text-white">{title}</h3>
+            <h3 className={`mt-4 pr-16 font-semibold tracking-tight text-white ${featured ? 'text-4xl sm:text-5xl' : 'text-3xl'}`}>{title}</h3>
 
             {stack && stack.length > 0 ? (
               <div className="mt-5 flex flex-wrap gap-2">

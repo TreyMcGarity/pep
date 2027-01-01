@@ -55,7 +55,7 @@ export const skillTree = [
 export const achievements = ['Secret Clearance', 'Security+', 'ServiceNow CSA', 'ServiceNow CAD', 'RMF', 'eMASS'];
 
 export const stages = [
-  { id: 'projects', index: '01', title: 'Projects', body: 'Featured builds across full-stack, Java, C++, and Python.' },
+  { id: 'projects', index: '01', title: 'Projects', body: 'Cybersecurity, full-stack, AI, Java, C++, and Python builds.' },
   { id: 'resume', index: '02', title: 'Resume', body: 'Product, systems, and teamwork in regulated environments.' },
   { id: 'contact', index: '03', title: 'Contact', body: 'Send a message about a role, team, or idea.' },
 ];
